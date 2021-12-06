@@ -1,31 +1,31 @@
 Manifest is available in the link https://www.bungie.net/Platform/Destiny2/Manifest/. Currently this URL requires the `X-API-Key` header, but has no validation. So a simple request with an empty key would do.
 
 ```ps1
-$manifest = Invoke-RestMethod 'https://www.bungie.net/Platform/Destiny2/Manifest/' `
+$response = Invoke-WebRequest 'https://www.bungie.net/Platform/Destiny2/Manifest/' `
     -Headers @{ 'X-API-Key' = '' }
+
+$manifest = ($response.Content | ConvertFrom-Json -AsHashtable).Response
 ```
 
 From there onwards, we have access to the definitions available in game. Bungie provides the data in SQLite or JSON. For better query performance, the SQLite database would be better, I presume. For ease of exploring, I am going with the JSON data.
 
 ```ps1
-$manifest.Response | Get-Member -MemberType NoteProperty | Select-Object 'Name'
+$manifest.Keys
 ```
 
 <details>
 <summary>Show command output</summary>
 
 ```
-Name
-----
+mobileGearAssetDataBases
+mobileAssetContentPath
 iconImagePyramidInfo
 jsonWorldComponentContentPaths
-jsonWorldContentPaths
-mobileAssetContentPath
-mobileClanBannerDatabasePath
-mobileGearAssetDataBases
-mobileGearCDN
 mobileWorldContentPaths
 version
+mobileGearCDN
+jsonWorldContentPaths
+mobileClanBannerDatabasePath
 ```
 
 ---
@@ -34,88 +34,86 @@ version
 Accessing `jsonWorldComponentContentPaths` seems to give us a more detailed list of data that we can access. There's about 73 information available at the moment.
 
 ```ps1
-$manifest.Response.jsonWorldComponentContentPaths.en | Get-Member -MemberType NoteProperty | Select-Object 'Name'
+$manifest.jsonWorldComponentContentPaths.en.Keys
 ```
 
 <details>
 <summary>Show command output</summary>
 
 ```
-Name
-----
-DestinyAchievementDefinition
+DestinyRecordDefinition
+DestinyEquipmentSlotDefinition
+DestinyBreakerTypeDefinition
+DestinySandboxPerkDefinition
+DestinyChecklistDefinition
+DestinyRewardItemListDefinition
+DestinyPlugSetDefinition
+DestinyLoreDefinition
+DestinyStatGroupDefinition
+DestinyTraitCategoryDefinition
+DestinyLocationDefinition
+DestinyObjectiveDefinition
+DestinyStatDefinition
+DestinyArtDyeReferenceDefinition
+DestinySocketCategoryDefinition
+DestinyProgressionMappingDefinition
+DestinyItemTierTypeDefinition
+DestinyUnlockValueDefinition
+DestinyActivityTypeDefinition
+DestinyMaterialRequirementSetDefinition
+DestinyClassDefinition
+DestinyActivityModifierDefinition
 DestinyActivityDefinition
 DestinyActivityGraphDefinition
-DestinyActivityInteractableDefinition
-DestinyActivityModeDefinition
-DestinyActivityModifierDefinition
-DestinyActivityTypeDefinition
-DestinyArtDyeChannelDefinition
-DestinyArtDyeReferenceDefinition
+DestinySocketTypeDefinition
+DestinyItemCategoryDefinition
+DestinyPowerCapDefinition
 DestinyArtifactDefinition
-DestinyBondDefinition
-DestinyBreakerTypeDefinition
-DestinyCharacterCustomizationCategoryDefinition
-DestinyCharacterCustomizationOptionDefinition
-DestinyChecklistDefinition
-DestinyClassDefinition
-DestinyCollectibleDefinition
-DestinyDamageTypeDefinition
+DestinyActivityInteractableDefinition
 DestinyDestinationDefinition
-DestinyEnergyTypeDefinition
+DestinyInventoryItemLiteDefinition
+DestinyDamageTypeDefinition
+DestinyRewardSourceDefinition
+DestinyRaceDefinition
+DestinyRewardMappingDefinition
+DestinyPlatformBucketMappingDefinition
+DestinyMedalTierDefinition
+DestinyCollectibleDefinition
 DestinyEntitlementOfferDefinition
-DestinyEquipmentSlotDefinition
+DestinyUnlockExpressionMappingDefinition
+DestinyUnlockEventDefinition
+DestinyEnergyTypeDefinition
+DestinySandboxPatternDefinition
+DestinyBondDefinition
+DestinyPlaceDefinition
+DestinyRewardSheetDefinition
+DestinyVendorDefinition
+DestinyArtDyeChannelDefinition
+DestinyPresentationNodeDefinition
+DestinyCharacterCustomizationCategoryDefinition
+DestinySeasonPassDefinition
+DestinyProgressionDefinition
+DestinyActivityModeDefinition
+DestinyTraitDefinition
+DestinyMilestoneDefinition
+DestinyProgressionLevelRequirementDefinition
 DestinyFactionDefinition
 DestinyGenderDefinition
-DestinyInventoryBucketDefinition
 DestinyInventoryItemDefinition
-DestinyInventoryItemLiteDefinition
-DestinyItemCategoryDefinition
-DestinyItemTierTypeDefinition
-DestinyLocationDefinition
-DestinyLoreDefinition
-DestinyMaterialRequirementSetDefinition
-DestinyMedalTierDefinition
-DestinyMetricDefinition
-DestinyMilestoneDefinition
 DestinyNodeStepSummaryDefinition
-DestinyObjectiveDefinition
-DestinyPlaceDefinition
-DestinyPlatformBucketMappingDefinition
-DestinyPlugSetDefinition
-DestinyPowerCapDefinition
-DestinyPresentationNodeDefinition
-DestinyProgressionDefinition
-DestinyProgressionLevelRequirementDefinition
-DestinyProgressionMappingDefinition
-DestinyRaceDefinition
-DestinyRecordDefinition
+DestinyAchievementDefinition
 DestinyReportReasonCategoryDefinition
-DestinyRewardAdjusterPointerDefinition
-DestinyRewardAdjusterProgressionMapDefinition
-DestinyRewardItemListDefinition
-DestinyRewardMappingDefinition
-DestinyRewardSheetDefinition
-DestinyRewardSourceDefinition
 DestinySackRewardItemListDefinition
-DestinySandboxPatternDefinition
-DestinySandboxPerkDefinition
+DestinyRewardAdjusterPointerDefinition
 DestinySeasonDefinition
-DestinySeasonPassDefinition
-DestinySocketCategoryDefinition
-DestinySocketTypeDefinition
-DestinyStatDefinition
-DestinyStatGroupDefinition
-DestinyTalentGridDefinition
-DestinyTraitCategoryDefinition
-DestinyTraitDefinition
-DestinyUnlockCountMappingDefinition
 DestinyUnlockDefinition
-DestinyUnlockEventDefinition
-DestinyUnlockExpressionMappingDefinition
-DestinyUnlockValueDefinition
-DestinyVendorDefinition
+DestinyRewardAdjusterProgressionMapDefinition
 DestinyVendorGroupDefinition
+DestinyInventoryBucketDefinition
+DestinyMetricDefinition
+DestinyTalentGridDefinition
+DestinyCharacterCustomizationOptionDefinition
+DestinyUnlockCountMappingDefinition
 ```
 
 ---
@@ -124,7 +122,7 @@ DestinyVendorGroupDefinition
 For starters, the `DestinyInventoryItemDefinition` is particularly interesting, since the weapons are in there. So we can download the JSON file first, and dissect them later.
 
 ```ps1
-$inventoryUrl = $manifest.Response.jsonWorldComponentContentPaths.en.DestinyInventoryItemDefinition
+$inventoryUrl = $manifest.jsonWorldComponentContentPaths.en.DestinyInventoryItemDefinition
 
 Invoke-WebRequest ('https://www.bungie.net' + $inventoryUrl) `
     -OutFile 'd2.json' `
