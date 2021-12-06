@@ -92,23 +92,18 @@ So we see `itemCategoryHashes` is an array with values of `{2, 1, 153950757}`. B
 Going back to the manifest files in Step 1, we can find that there is a JSON file for item category.
 
 ```ps1
-$manifest.Response.jsonWorldComponentContentPaths.en `
-    | Get-Member -MemberType NoteProperty `
-    | Where-Object { $_.Name -match 'category' }
+$manifest.jsonWorldComponentContentPaths.en.Keys | Where-Object { $_ -match 'category' }
 ```
 
 <details>
 <summary>Show command output</summary>
 
 ```
-Name                                            MemberType   Definition
-----                                            ----------   ----------
-DestinyCharacterCustomizationCategoryDefinition NoteProperty string DestinyCharacterCustomizationCategoryDefinition=/c…
-DestinyItemCategoryDefinition                   NoteProperty string DestinyItemCategoryDefinition=/common/destiny2_con…
-DestinyReportReasonCategoryDefinition           NoteProperty string DestinyReportReasonCategoryDefinition=/common/dest…
-DestinySocketCategoryDefinition                 NoteProperty string DestinySocketCategoryDefinition=/common/destiny2_c…
-DestinyTraitCategoryDefinition                  NoteProperty string DestinyTraitCategoryDefinition=/common/destiny2_co…
-
+DestinyTraitCategoryDefinition
+DestinySocketCategoryDefinition
+DestinyItemCategoryDefinition
+DestinyCharacterCustomizationCategoryDefinition
+DestinyReportReasonCategoryDefinition
 ```
 
 ---
