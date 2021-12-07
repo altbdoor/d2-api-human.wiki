@@ -155,3 +155,36 @@ Property          :
 </details>
 
 And that brings us to 893 weapons, which we will further boil down to something more understandable.
+
+Bonus round!
+
+Are these 893 weapons unique? Answer is... no?
+
+```ps1
+$weapons | Where-Object { $_.itemCategoryHashes -notcontains 3109687656 } `
+    | ForEach-Object { $_.displayProperties.name } `
+    | Sort-Object `
+    | Get-Unique `
+    | Measure-Object
+```
+
+<details>
+<summary>Show command output</summary>
+
+```
+Count             : 759
+Average           :
+Sum               :
+Maximum           :
+Minimum           :
+StandardDeviation :
+Property          :
+```
+
+---
+</details>
+
+Seems like there are duplicates after Bungie sunsetted sunset, and re-released some weapons. Which kinda makes sense, like Main Ingredient for example:
+
+- (Non-sunset) https://data.destinysets.com/i/InventoryItem:253196586
+- (Sunset) https://data.destinysets.com/i/InventoryItem:3445437901
