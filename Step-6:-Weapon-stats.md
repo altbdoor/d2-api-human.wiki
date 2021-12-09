@@ -215,9 +215,8 @@ $invisibleStatHashes = @(1345609583, 1931675084, 3555269338, 2715839340)
 
 $hashes = $visibleStatHashes + $invisibleStatHashes 
 $hashes | Foreach-Object {
-    $statName = $statsDataFromManifest.($_).displayProperties.name
     @{
-        name = $statName;
+        name = $statsDataFromManifest.($_).displayProperties.name;
         value = $fatebringer.stats.stats.($_).value;
     }
 }
